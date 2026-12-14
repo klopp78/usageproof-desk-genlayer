@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UsageProof Desk</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark">U<span>P</span></span>
+        <div>
+          <strong>UsageProof Desk</strong
+          ><small>PROJECT USAGE · EVIDENCE REGISTER</small>
+        </div>
+      </div>
+      <div class="wallet">
+        <select id="wallet" aria-label="Wallet provider">
+          <option value="">Select wallet</option></select
+        ><button id="network" title="Switch to Studionet">
+          <i data-lucide="network"></i></button
+        ><button id="connect">
+          <i data-lucide="wallet"></i><span>Connect wallet</span>
+        </button>
+      </div>
+    </header>
+    <div class="connection">
+      <span class="dot"></span><b>Studionet · 61999</b
+      ><label
+        >Audit contract<input
+          id="contract"
+          placeholder="0x…"
+          spellcheck="false" /></label
+      ><button id="load" title="Verify contract">
+        <i data-lucide="plug"></i></button
+      ><span id="identity">Not loaded</span>
+    </div>
+    <main>
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">PUBLIC REPORTS</p>
+          <h1>Usage evidence</h1>
+        </div>
+        <nav aria-label="Workspace views">
+          <button data-view="registry" aria-pressed="true">
+            <i data-lucide="rows-3"></i>Register</button
+          ><button data-view="compose">
+            <i data-lucide="plus"></i>New report
+          </button>
+        </nav>
+      </div>
+      <div class="notice">
+        <i data-lucide="info"></i
+        ><span
+          >Submitted transaction set only. Declared non-team wallets are not
+          verified people. No organic-adoption or Portal eligibility
+          certification.</span
+        >
+      </div>
+      <section id="registry" class="view">
+        <div class="section-head">
+          <h2>Report register</h2>
+          <div>
+            <button id="refresh" title="Refresh reports">
+              <i data-lucide="refresh-cw"></i></button
+            ><button id="more" hidden>Load more</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Report / target</th>
+                <th>Period (UTC)</th>
+                <th>State</th>
+                <th>Evidence</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="reports">
+              <tr>
+                <td colspan="5" class="empty">No reports loaded</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section id="compose" class="view" hidden>
+        <form id="new-report">
+          <div class="section-head">
+            <h2>Report scope</h2>
+            <span>1–8 submitted transactions · max 31 days</span>
+          </div>
+          <div class="form-grid">
+            <label
+              >Report title<input
+                name="title"
+                required
+                maxlength="160" /></label
+            ><label
+              >Project contract<input
+                name="target"
+                required
+                placeholder="0x…"
+                spellcheck="false" /></label
+            ><label
+              >Period start (UTC)<input
+                name="start"
+                type="datetime-local"
+                required /></label
+            ><label
+              >Period end, exclusive (UTC)<input
+                name="end"
+                type="datetime-local"
+                required /></label
+            ><label class="wide"
+              >Transaction hashes<textarea
+                name="hashes"
+                required
+                rows="4"
+                spellcheck="false"
+                placeholder="0x…"
+              ></textarea></label
+            ><label class="wide"
+              >Declared team wallets<textarea
+                name="team"
+                rows="2"
+                spellcheck="false"
+                placeholder="0x…"
+              ></textarea
+              ><small
+                >Report author is always excluded. Other related-wallet
+                disclosure is self-reported.</small
+              ></label
+            ><label
+              >Claimed non-team successful calls<input
+                name="counted"
+                type="number"
+                min="0"
+                max="8"
+                value="0"
+                required /></label
+            ><label
+              >Claimed non-team wallets<input
+                name="wallets"
+                type="number"
+                min="0"
+                max="8"
+                value="0"
+                required /></label
+            ><label class="wide"
+              >Project method description · HTTPS text URL<input
+                name="source"
+                type="url"
+                required
+                placeholder="https://raw.githubusercontent.com/…/commit/…" /></label
+            ><label class="wide"
+              >SHA-256 of complete source<input
+                name="pin"
+                required
+                pattern="[a-f0-9]{64}"
+                spellcheck="false" /></label
+            ><label class="wide"
+              >Replaces withdrawn report · optional<input
+                name="supersedes"
+                placeholder="upr_…"
+                spellcheck="false"
+            /></label>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="preview">
+              <i data-lucide="scan-search"></i>Inspect transactions</button
+            ><button class="primary" type="submit">
+              <i data-lucide="file-plus-2"></i>Prepare registration
+            </button>
+          </div>
+        </form>
+        <div id="preview-output" class="table-wrap"></div>
+      </section>
+      <section id="detail" class="view" hidden>
+        <div class="section-head">
+          <div>
+            <h2 id="report-title">Report</h2>
+            <p class="id" id="report-id"></p>
+          </div>
+          <button id="export" title="Download report JSON">
+            <i data-lucide="download"></i>
+          </button>
+        </div>
+        <div class="meta" id="metadata"></div>
+        <div class="metrics">
+          <div>
+            <span>Submitted set</span><strong id="n-submitted">—</strong>
+          </div>
+          <div>
+            <span>Non-team successful calls</span
+            ><strong id="n-counted">—</strong>
+          </div>
+          <div>
+            <span>Declared non-team wallets</span
+            ><strong id="n-wallets">—</strong>
+          </div>
+          <div><span>Team excluded</span><strong id="n-team">—</strong></div>
+        </div>
+        <div class="section-head">
+          <h2>Call evidence</h2>
+          <span id="verdict">Not assessed</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Transaction / method</th>
+                <th>Sender</th>
+                <th>Disposition</th>
+                <th>Purpose evidence</th>
+              </tr>
+            </thead>
+            <tbody id="observations"></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="assess">
+            <i data-lucide="scan-line"></i>Prepare assessment</button
+          ><button id="publish">
+            <i data-lucide="send"></i>Prepare publication</button
+          ><button id="withdraw">
+            <i data-lucide="archive"></i>Prepare withdrawal
+          </button>
+        </div>
+        <details>
+          <summary>Immutable source & receipt</summary>
+          <pre id="record"></pre>
+        </details>
+      </section>
+      <section class="transaction">
+        <div class="section-head">
+          <h2>Transaction desk</h2>
+          <span id="tx-state">Idle</span>
+        </div>
+        <p id="status" role="status">No contract loaded</p>
+        <div id="prepared" hidden>
+          <dl id="fee-detail"></dl>
+          <button id="send" class="primary">
+            <i data-lucide="arrow-up-right"></i>Send prepared transaction</button
+          ><button id="discard">Discard preparation</button>
+        </div>
+        <form id="recover">
+          <label
+            >Saved transaction hash<input
+              id="tx-hash"
+              placeholder="0x…"
+              pattern="0x[a-fA-F0-9]{64}" /></label
+          ><button title="Check finality">
+            <i data-lucide="refresh-cw"></i></button
+          ><a id="tx-link" target="_blank" rel="noreferrer" hidden
+            >Explorer ↗</a
+          >
+        </form>
+      </section>
+      <footer>
+        <a
+          id="repo"
+          href="https://github.com/klopp78/usageproof-desk-genlayer"
+          target="_blank"
+          rel="noreferrer"
+          >Source & verification</a
+        ><span>GenVM v0.4 · full consensus · test GEN</span>
+      </footer>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

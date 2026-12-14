@@ -1,0 +1,12 @@
+{
+  "version": "usageproof.v1",
+  "state": "local-tests-passed-awaiting-publication-authorization",
+  "direct_tests": 54,
+  "client_tests": 18,
+  "browser_sdk_read_verified": true,
+  "desktop_mobile_layout_verified": true,
+  "deployed": false,
+  "site_published": false,
+  "portal_submitted": false,
+  "live_workflow_verified": false
+}
