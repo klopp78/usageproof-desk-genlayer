@@ -1,12 +1,16 @@
 {
   "version": "usageproof.v1",
-  "state": "local-tests-passed-awaiting-publication-authorization",
+  "state": "deployed-source-matched-awaiting-live-app-workflow",
   "direct_tests": 54,
   "client_tests": 18,
   "browser_sdk_read_verified": true,
   "desktop_mobile_layout_verified": true,
-  "deployed": false,
-  "site_published": false,
+  "deployed": true,
+  "site_published": true,
+  "address": "0x5C45445a8bFE421B7917bb62639761d00Be4BE33",
+  "deploy_tx": "0xbd24722c9e88c353dbde7e66e2e2ebd8247da3a4fef34756eab27d296179bcc9",
+  "source_matched": true,
+  "initial_ci": "https://github.com/klopp78/usageproof-desk-genlayer/actions/runs/49223818202",
   "portal_submitted": false,
   "live_workflow_verified": false
 }
