@@ -1,6 +1,6 @@
 {
   "version": "usageproof.v1",
-  "state": "deployed-source-matched-awaiting-live-app-workflow",
+  "state": "studio-workflow-finalized-browser-read-verified-wallet-connection-needed",
   "direct_tests": 54,
   "client_tests": 18,
   "browser_sdk_read_verified": true,
@@ -12,5 +12,10 @@
   "source_matched": true,
   "initial_ci": "https://github.com/klopp78/usageproof-desk-genlayer/actions/runs/49223818202",
   "portal_submitted": false,
-  "live_workflow_verified": false
+  "live_workflow_verified": true,
+  "browser_write_workflow_verified": false,
+  "report_id": "upr_77e22d0f942bb6a2843c11fb378d4630ae72cae5f9608caeaa08a93f4062ec58",
+  "receipt_id": "upc_a669dd066ee12d7cbbed164cd818a69fd32a6504ca27c93e1951354c268ca751",
+  "actual_test_fee_wei": "334743250000000",
+  "blocker": "OKX eth_requestAccounts returned User denied request signature. No browser write was sent; user must permit wallet connection before browser write verification."
 }

@@ -66,4 +66,18 @@ Run Direct Mode on Linux/WSL or public Linux CI; gltest 0.30 has a known Windows
 
 Local validation: 54 official Direct Mode tests and 18 client tests passed. The browser loaded the real SDK and retrieved a finalized transaction through the UI; desktop and 390 px mobile layout checks passed. These read-only checks are not a deployed write-workflow demonstration. GenVM linter 0.11.0 passed all three AST checks; semantic validation is blocked by its published SDK artifact lacking the pinned runner archive (`E101`). It is not reported as a semantic-lint pass.
 
-Publication, a source-matched deployment and finalized application transactions will be recorded only after actual verification. A local test or blank deployment configuration is not a deployed project.
+## Published Deployment And Controlled Demonstration
+
+- [Live application](https://klopp78.github.io/usageproof-desk-genlayer/)
+- [Studionet 61999 contract](https://explorer-studio.genlayer.com/address/0x5C45445a8bFE421B7917bb62639761d00Be4BE33)
+- Source-matched version: `usageproof.v1`; normalized source SHA-256 `09564d4c575567628d3ffc5e1aed93479f80a67be785c8f2ee066ea60d9767e9` (CRLF to LF, trimEnd).
+- Registered report: `upr_77e22d0f942bb6a2843c11fb378d4630ae72cae5f9608caeaa08a93f4062ec58`.
+- Immutable receipt: `upc_a669dd066ee12d7cbbed164cd818a69fd32a6504ca27c93e1951354c268ca751`.
+
+Deployment, registration, assessment and publication were each executed through Studio in full consensus and independently verified as successful FINALIZED transactions. `deployments/live-proof.json` records exact hashes, source parity, complete report/receipt and actual fees. The read-only `npm run verify:live` independently re-fetches every underlying transaction and verifies source/call/result hashes, finality, identities, counts and returned record IDs. Public CI repeats that verification.
+
+The sample contains three previously finalized controlled transactions: two successful team-wallet calls and one failed duplicate call. The correct result is **2 team exclusions, 1 failed-execution exclusion, 0 non-team successful calls, 0 non-team wallets, 0 unresolved evidence**. Validators classified the two demonstrations as `setup_or_test`, not organic product usage. No Portal points or external adoption are inferred.
+
+The live browser application has verified deployed code and successfully read the published report, all three evidence rows, quotes and immutable receipt. A browser-wallet write demonstration is **not yet verified**: the selected OKX provider rejected the connection request. This remaining step is recorded rather than represented as complete. It requires the user to permit wallet connection; no private key is imported or exported, and no browser transaction was resent.
+
+Studio RPC currently requires the exact checksummed contract identifier. The application uses the standard viem `getAddress` conversion and a versioned release script URL to prevent stale clients retaining lowercase lookup behavior. Contract comparisons and commitments remain case-normalized.

@@ -621,10 +621,29 @@ hashButton.onclick = () =>
       "Complete source SHA-256 computed; source is not authenticated by this hash.",
     );
   });
-const sampleButton = document.createElement('button');
-sampleButton.type='button'; sampleButton.textContent='Load team sample';
-sampleButton.onclick=()=>{if(!deployment?.demo){status('Sample not configured.');return}const d=deployment.demo,f=$('new-report').elements;for(const k of ['title','target','start','end','source','pin'])f[k].value=d[k];f.team.value=d.team.join('\n');f.hashes.value=d.hashes.join('\n');f.counted.value='0';f.wallets.value='0';f.supersedes.value='';show('compose');status('Controlled team sample. Expected non-team activity: zero. Not a usage Milestone.');};
-$('new-report').querySelector('.section-head').append(sampleButton);
+const sampleButton = document.createElement("button");
+sampleButton.type = "button";
+sampleButton.textContent = "Load team sample";
+sampleButton.onclick = () => {
+  if (!deployment?.demo) {
+    status("Sample not configured.");
+    return;
+  }
+  const d = deployment.demo,
+    f = $("new-report").elements;
+  for (const k of ["title", "target", "start", "end", "source", "pin"])
+    f[k].value = d[k];
+  f.team.value = d.team.join("\n");
+  f.hashes.value = d.hashes.join("\n");
+  f.counted.value = "0";
+  f.wallets.value = "0";
+  f.supersedes.value = "";
+  show("compose");
+  status(
+    "Controlled team sample. Expected non-team activity: zero. Not a usage Milestone.",
+  );
+};
+$("new-report").querySelector(".section-head").append(sampleButton);
 createIcons({ icons });
 try {
   deployment = await fetch("deployment.json", { cache: "no-store" }).then((r) =>

@@ -8,8 +8,15 @@
     "target": "0x8cefe529943BDAb0e94c4020C5b28Da5D8EfDA70",
     "start": "2026-12-14T00:00",
     "end": "2026-12-14T03:00",
-    "team": ["0x1cA1256C6B1ac85dfCeFEf6FE3Fa2bAE996ec271", "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B"],
-    "hashes": ["0x9411d7a5f8660f06cf229eb6a144c081df3428ca2fb6a362a45d804550e68732", "0x8838095ea437e0a2b893970ebf8eae2237523aa6cff4d37f10751e2e7d43a111", "0x5d5f96105e58f057f914e53ad118ef933f8b4dbdb5c0658475770ef6d1329f55"],
+    "team": [
+      "0x1cA1256C6B1ac85dfCeFEf6FE3Fa2bAE996ec271",
+      "0xE22D4Dc6865BD451411479D3A146EAFBd87D156B"
+    ],
+    "hashes": [
+      "0x9411d7a5f8660f06cf229eb6a144c081df3428ca2fb6a362a45d804550e68732",
+      "0x8838095ea437e0a2b893970ebf8eae2237523aa6cff4d37f10751e2e7d43a111",
+      "0x5d5f96105e58f057f914e53ad118ef933f8b4dbdb5c0658475770ef6d1329f55"
+    ],
     "source": "https://raw.githubusercontent.com/klopp78/usageproof-desk-genlayer/f6845b936c2ada63ec5c059123125c531b3da34a/examples/booking-methods.txt",
     "pin": "71a9942a6c44e8d513c7e4c82e3a2d36a4b7a25678f8ef75e7c526a7ed36ab31"
   }

@@ -22,3 +22,6 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: node --check docs/app.js
+      - run: node --check scripts/verify-live.mjs
+      - name: Read-only source and finalized report verification
+        run: npm run verify:live

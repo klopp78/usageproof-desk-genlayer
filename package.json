@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "start": "node preview.mjs"
+    "start": "node preview.mjs",
+    "verify:live": "node scripts/verify-live.mjs"
   },
   "dependencies": {
     "genlayer-js": "2.0.0",
