@@ -2,6 +2,7 @@ import { createClient, abi } from "https://esm.sh/genlayer-js@2.0.0?bundle";
 import { studionet } from "https://esm.sh/genlayer-js@2.0.0/chains?bundle";
 import { TransactionHashVariant } from "https://esm.sh/genlayer-js@2.0.0/types?bundle";
 import { createIcons, icons } from "https://esm.sh/lucide@0.468.0";
+import { getAddress } from "https://esm.sh/viem@2.58.8?bundle";
 import {
   VERSION,
   CHAIN,
@@ -136,7 +137,7 @@ async function contractIdentity() {
     throw Error("Deployed source does not match this release.");
 }
 async function load() {
-  address = validAddress($("contract").value.trim());
+  address = getAddress(validAddress($("contract").value.trim()));
   writer = null;
   account = null;
   prepared = null;
