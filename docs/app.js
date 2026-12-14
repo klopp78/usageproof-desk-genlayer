@@ -138,6 +138,7 @@ async function contractIdentity() {
 }
 async function load() {
   address = getAddress(validAddress($("contract").value.trim()));
+  $("identity").textContent = "Checking " + address;
   writer = null;
   account = null;
   prepared = null;
