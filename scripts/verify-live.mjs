@@ -7,9 +7,15 @@ import { studionet } from "genlayer-js/chains";
 import { TransactionHashVariant } from "genlayer-js/types";
 import { canonical } from "../docs/core.js";
 const address = "0x5C45445a8bFE421B7917bb62639761d00Be4BE33";
-const reportId =
-  "upr_77e22d0f942bb6a2843c11fb378d4630ae72cae5f9608caeaa08a93f4062ec58";
-const expected = [
+const browserRun = process.argv.includes("--browser");
+const reportId = browserRun
+  ? "upr_0cfd749f04770ff04bbd88bed84139b47140ad50e1df09ab76f3023487e808d5"
+  : "upr_77e22d0f942bb6a2843c11fb378d4630ae72cae5f9608caeaa08a93f4062ec58";
+const expected = browserRun ? [
+  ["register_report", "0x0ce7c925e5e136609881e5735ffd0118ca230d122f50151a58dd9e21f5844384"],
+  ["assess_report", "0x03865b65169a5be38622803f580314d3a2589d61da76a48b55d5f528fabe5304"],
+  ["publish_report", "0x5fc154f6c97eca20470132e5d9507192a0b9534411a653cd6be01f9d5cb4637d"],
+] : [
   [
     "deploy",
     "0xbd24722c9e88c353dbde7e66e2e2ebd8247da3a4fef34756eab27d296179bcc9",
@@ -214,7 +220,7 @@ const proof = {
     "Controlled team demonstration; zero non-team activity. Not organic users, complete history, Portal eligibility or a usage Milestone.",
 };
 await writeFile(
-  new URL("../deployments/live-proof.json", import.meta.url),
+  new URL(browserRun ? "../deployments/browser-proof.json" : "../deployments/live-proof.json", import.meta.url),
   JSON.stringify(
     proof,
     (_, v) => (typeof v === "bigint" ? v.toString() : v),

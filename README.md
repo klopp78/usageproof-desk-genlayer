@@ -78,6 +78,11 @@ Deployment, registration, assessment and publication were each executed through 
 
 The sample contains three previously finalized controlled transactions: two successful team-wallet calls and one failed duplicate call. The correct result is **2 team exclusions, 1 failed-execution exclusion, 0 non-team successful calls, 0 non-team wallets, 0 unresolved evidence**. Validators classified the two demonstrations as `setup_or_test`, not organic product usage. No Portal points or external adoption are inferred.
 
-The live browser application has verified deployed code and successfully read the published report, all three evidence rows, quotes and immutable receipt. A browser-wallet write demonstration is **not yet verified**: the selected OKX provider rejected the connection request. This remaining step is recorded rather than represented as complete. It requires the user to permit wallet connection; no private key is imported or exported, and no browser transaction was resent.
+The public browser application completed registration, assessment and publication through the selected OKX wallet, with user-confirmed signatures. All three transactions are FINALIZED with successful execution, exact returned IDs and published-state readback. The assessment's delayed confirmation was recovered with Check finality, without resending it. No private key was imported or exported.
+
+- Browser report: `upr_0cfd749f04770ff04bbd88bed84139b47140ad50e1df09ab76f3023487e808d5`.
+- Browser receipt: `upc_0e5fbaafcfacd905c0dabfc95ecc3041aea49d4cd703456c603649f073324b8b`.
+- Complete evidence: [browser-proof.json](deployments/browser-proof.json); reproduce with `npm run verify:live -- --browser`. Public CI runs both Studio and browser proof checks.
+- Browser workflow actual fees: **0.00034896575 test GEN**, value sent **0 GEN**. Combined with the Studio demonstration: **0.000683709 test GEN**, below the authorized 0.01 test GEN cap.
 
 Studio RPC currently requires the exact checksummed contract identifier. The application uses the standard viem `getAddress` conversion and a versioned release script URL to prevent stale clients retaining lowercase lookup behavior. Contract comparisons and commitments remain case-normalized.
